@@ -10,6 +10,7 @@
         public static Func<ZoneState, bool> CanCheckFunc { get; } = CanCheck;
         public static Func<ZoneState, bool> RunningFunc { get; } = Running;
         public static Func<ZoneState, bool> SendingFunc { get; } = Sending;
+        public static Func<ZoneState, bool> CanReloadBurnInfoFunc { get; } = CanReloadBurnInfo;
         public static bool CanSendIc(this ZoneState state)
         {
             return state == ZoneState.Idle ||
@@ -61,6 +62,11 @@
         public static bool Sending(this ZoneState state)
         {
             return state == ZoneState.Transition;
+        }
+        public static bool CanReloadBurnInfo(this ZoneState state)
+        {
+            return state != ZoneState.Offline &&
+                 !state.Running();
         }
     }
 }

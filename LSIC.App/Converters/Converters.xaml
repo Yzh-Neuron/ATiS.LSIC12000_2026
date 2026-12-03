@@ -37,4 +37,5 @@
     <cvt:ZoneStateToEnableConverter x:Key="ZoneStateToCanStop" Func="{x:Static app:ZoneStateExtension.CanStopFunc}" />
     <cvt:ZoneStateToEnableConverter x:Key="ZoneStateToRunning" Func="{x:Static app:ZoneStateExtension.RunningFunc}" />
     <cvt:ZoneStateToEnableConverter x:Key="ZoneStateToSending" Func="{x:Static app:ZoneStateExtension.SendingFunc}" />
+    <cvt:ZoneStateToEnableConverter x:Key="ZoneStateToCanReloadBurnInfo" Func="{x:Static app:ZoneStateExtension.CanReloadBurnInfoFunc}" />
 </ResourceDictionary>

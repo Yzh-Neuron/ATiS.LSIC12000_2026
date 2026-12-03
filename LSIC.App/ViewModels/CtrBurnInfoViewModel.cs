@@ -17,7 +17,7 @@ namespace LSIC.App.ViewModels
             SendIcCommand = new AsyncRelayCommand(SendIcAsync);
             StartCommand = new AsyncRelayCommand(StartAsync);
             StopCommand = new AsyncRelayCommand(StopAsync);
-            ClearBurnInfoCommand = new RelayCommand(ClearBurnInfo);
+            ClearBurnInfoCommand = new RelayCommand(ClearBurnInfo, CanClearBurnInfo);
         }
         private async Task SendIcAsync()
         {
@@ -68,6 +68,10 @@ namespace LSIC.App.ViewModels
             {
                 MessageBus.Default.Send(MsgArgs.From(WinMainMessage.Growl, [string.Format(LangProvider.Instance.BurnStopFailureMessage, ex.Message), MessageType.Error]));
             }
+        }
+        private bool CanClearBurnInfo()
+        {
+            return Zone.State.CanReloadBurnInfo();
         }
         private void ClearBurnInfo()
         {

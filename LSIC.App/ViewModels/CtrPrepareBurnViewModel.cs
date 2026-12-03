@@ -68,7 +68,7 @@ namespace LSIC.App.ViewModels
         }
         private bool CanConfirm()
         {
-            return SelectedIc?.Name is not null;
+            return SelectedIc?.Name is not null && Zone.State.CanReloadBurnInfo();
         }
         private void Confirm()
         {
