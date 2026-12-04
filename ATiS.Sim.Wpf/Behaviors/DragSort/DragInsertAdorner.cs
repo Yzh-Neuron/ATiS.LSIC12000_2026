@@ -11,12 +11,13 @@ namespace ATiS.Sim.Wpf
     /// </summary>
     public sealed class DragInsertAdorner : Adorner
     {
-        private static readonly Pen Pen = CreatePen();
+        private readonly Pen _pen;
         private double _lineY;
 
         public DragInsertAdorner(UIElement adornedElement) : base(adornedElement)
         {
             IsHitTestVisible = false;
+            _pen = CreatePen();
         }
 
         public double LineY
@@ -32,7 +33,7 @@ namespace ATiS.Sim.Wpf
             }
         }
 
-        private static Pen CreatePen()
+        private Pen CreatePen()
         {
             //ForegroundBrush PrimaryBrush
             Brush brush = (Application.Current.TryFindResource("ForegroundBrush") as Brush) ?? new SolidColorBrush(Colors.Black);
@@ -43,7 +44,7 @@ namespace ATiS.Sim.Wpf
         protected override void OnRender(DrawingContext drawingContext)
         {
             double width = AdornedElement.RenderSize.Width;
-            drawingContext.DrawLine(Pen, new Point(0, _lineY + 0.5), new Point(width, _lineY + 0.5));
+            drawingContext.DrawLine(_pen, new Point(0, _lineY + 0.5), new Point(width, _lineY + 0.5));
         }
     }
 }

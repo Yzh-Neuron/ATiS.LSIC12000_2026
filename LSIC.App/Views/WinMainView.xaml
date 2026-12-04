@@ -35,7 +35,7 @@
                 DockPanel.Dock="Top">
             <Grid>
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="40" />
+                    <RowDefinition Height="36" />
                     <RowDefinition />
                 </Grid.RowDefinitions>
                 <Grid.ColumnDefinitions>
@@ -109,45 +109,45 @@
                                 VerticalAlignment="Center"
                                 Orientation="Horizontal">
 
-                        <Button Width="32"
-                                Height="32"
+                        <Button Width="34"
+                                Height="34"
                                 Margin="5,0"
                                 Padding="0"
                                 wpf:IconHelper.Geometry="{StaticResource Geometry.Ic}"
-                                wpf:IconHelper.Height="13"
-                                wpf:IconHelper.Width="13"
+                                wpf:IconHelper.Height="16"
+                                wpf:IconHelper.Width="16"
                                 Click="OnOpenIcEditButtonClick"
                                 ToolTip="{app:Lang {x:Static app:LangKey.IcEditText}}"
                                 Visibility="{Binding Device.Mode, Converter={StaticResource IncludeValueToVisibilityConverter}, ConverterParameter='Engineering|Administrator'}" />
 
-                        <Button Width="32"
-                                Height="32"
+                        <Button Width="34"
+                                Height="34"
                                 Margin="5,0"
                                 Padding="0"
                                 wpf:IconHelper.Geometry="{StaticResource Geometry.PatternConvert}"
-                                wpf:IconHelper.Height="13"
-                                wpf:IconHelper.Width="13"
+                                wpf:IconHelper.Height="16"
+                                wpf:IconHelper.Width="16"
                                 Click="OnPatternConvertButtonClick"
                                 ToolTip="{app:Lang {x:Static app:LangKey.PatternFormatConvertText}}"
                                 Visibility="{Binding Device.Mode, Converter={StaticResource IncludeValueToVisibilityConverter}, ConverterParameter='Engineering|Administrator'}" />
 
-                        <Button Width="32"
-                                Height="32"
+                        <Button Width="34"
+                                Height="34"
                                 Margin="5,0"
                                 Padding="0"
                                 wpf:IconHelper.Geometry="{StaticResource Geometry.TriggerSet}"
-                                wpf:IconHelper.Height="13"
-                                wpf:IconHelper.Width="13"
+                                wpf:IconHelper.Height="16"
+                                wpf:IconHelper.Width="16"
                                 Click="OnSetTriggerChannelButtonClick"
                                 ToolTip="{app:Lang {x:Static app:LangKey.TriggerSetText}}" />
 
-                        <Button Width="32"
-                                Height="32"
+                        <Button Width="34"
+                                Height="34"
                                 Margin="5,0"
                                 Padding="0"
                                 wpf:IconHelper.Geometry="{StaticResource Geometry.Controller}"
-                                wpf:IconHelper.Height="13"
-                                wpf:IconHelper.Width="13"
+                                wpf:IconHelper.Height="16"
+                                wpf:IconHelper.Width="16"
                                 Click="OnControllerButtonClick"
                                 ToolTip="{app:Lang {x:Static app:LangKey.ControllerText}}"
                                 Visibility="{Binding Device.Controller, Converter={StaticResource NotNullToVisibilityConverter}}" />
