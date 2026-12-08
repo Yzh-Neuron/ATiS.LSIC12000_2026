@@ -154,7 +154,6 @@
                         for (int i = 0; i < count; i++)
                         {
                             int id = data[index++];
-                            int slot = data[index++];
                             DpsType type = (DpsType)data[index++];
 
                             int inputVol = data.ToInt32(index, Endianness.Big);
