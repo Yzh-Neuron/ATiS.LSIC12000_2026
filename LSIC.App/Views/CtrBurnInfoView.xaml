@@ -353,7 +353,7 @@
                     </Grid.ColumnDefinitions>
                     <TextBlock Grid.Column="0"
                                Background="Transparent"
-                               Text="{Binding Zone.BurnInfo.CurrentVector.PatternFile, Converter={StaticResource FilePathToFileNameConverter}}"
+                               Text="{Binding Zone.BurnInfo.CurrentVector.PatternFile}"
                                TextTrimming="CharacterEllipsis"
                                ToolTip="{Binding Zone.BurnInfo.CurrentVector.PatternFile}" />
                     <Button Grid.Column="1"
@@ -384,7 +384,7 @@
                     </Grid.ColumnDefinitions>
                     <TextBlock Grid.Column="0"
                                Background="Transparent"
-                               Text="{Binding Zone.BurnInfo.CurrentVector.RegisterFile, Converter={StaticResource FilePathToFileNameConverter}}"
+                               Text="{Binding Zone.BurnInfo.CurrentVector.RegisterFile}"
                                TextTrimming="CharacterEllipsis"
                                ToolTip="{Binding Zone.BurnInfo.CurrentVector.RegisterFile}" />
                     <Button Grid.Column="1"

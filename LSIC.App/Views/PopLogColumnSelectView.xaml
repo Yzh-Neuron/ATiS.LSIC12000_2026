@@ -26,22 +26,23 @@
             <ColumnDefinition />
         </Grid.ColumnDefinitions>
         <Border Grid.ColumnSpan="2"
-                BorderBrush="{DynamicResource BorderBrush}"
                 Background="{DynamicResource ThirdBackgroundBrush}"
+                BorderBrush="{DynamicResource BorderBrush}"
                 BorderThickness="1"
                 CornerRadius="{DynamicResource DefaultCornerRadius}">
-            <ItemsControl x:Name="ColumnList"
-                          Margin="10"
-                          ItemsSource="{Binding Columns}"
-                          ScrollViewer.VerticalScrollBarVisibility="Auto">
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <CheckBox Margin="0,0,0,10"
-                                  Content="{Binding Header}"
-                                  IsEnabled="{Binding Plotable}" />
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
+            <ScrollViewer>
+                <ItemsControl x:Name="ColumnList"
+                              Margin="10"
+                              ItemsSource="{Binding Columns}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <CheckBox Margin="0,0,0,10"
+                                      Content="{Binding Header, Converter={StaticResource LanguageProviderGetStringConveter}}"
+                                      IsEnabled="{Binding Plotable}" />
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
         </Border>
         <Button Grid.Row="2"
                 Grid.Column="0"

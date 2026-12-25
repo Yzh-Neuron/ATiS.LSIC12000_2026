@@ -30,6 +30,17 @@
 
         public FormatCondition[] Conditions { get; private set; }
 
+        /// <summary>
+        /// 返回最小量级
+        /// </summary>
+        public double BaseScale
+        {
+            get
+            {
+                return Conditions.Length == 0 ? 1d : Math.Pow(10, Conditions[^1].Magnitude);
+            }
+        }
+
         public string Format<T>(T value)
         {
             TypeCode type = Type.GetTypeCode(value.GetType());

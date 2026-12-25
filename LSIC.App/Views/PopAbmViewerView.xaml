@@ -11,38 +11,171 @@
                   xmlns:vms="clr-namespace:LSIC.App.ViewModels"
                   xmlns:wpf="clr-namespace:ATiS.Sim.Wpf;assembly=ATiS.Sim.Wpf"
                   Title="{app:Lang {x:Static app:LangKey.AbmFileViewerText}}"
-                  Width="700"
-                  Height="600"
+                  Width="900"
+                  Height="700"
                   d:DataContext="{d:DesignInstance vms:PopAbmViewerViewModel}"
+                  FontFamily="Consolas, Microsoft YaHei"
                   Icon="/Resources/Icon/icon.ico"
                   ResizeMode="NoResize"
                   WindowStartupLocation="CenterOwner"
                   mc:Ignorable="d">
-    <Grid Margin="10">
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="120" />
-            <ColumnDefinition Width="*" />
-        </Grid.ColumnDefinitions>
+    <wpf:SimplePanel>
+        <Grid Margin="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="140" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
 
-        <ListBox ItemsSource="{Binding Segments}" SelectedItem="{Binding SelectedSegments}">
-            <ListBox.ItemTemplate>
-                <DataTemplate>
-                    <TextBlock Text="{Binding Header}" />
-                </DataTemplate>
-            </ListBox.ItemTemplate>
-        </ListBox>
+            <ListBox ItemsSource="{Binding Segments}"
+                     ScrollViewer.CanContentScroll="True"
+                     SelectedItem="{Binding SelectedSegment}"
+                     VirtualizingPanel.IsVirtualizing="True"
+                     VirtualizingPanel.VirtualizationMode="Recycling">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Header}" />
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
 
-        <TextBox x:Name="ABMTextBox"
-                 Grid.Column="1"
-                 Margin="10,0,0,0"
-                 Padding="5"
-                 HorizontalContentAlignment="Left"
-                 VerticalContentAlignment="Top"
-                 FontFamily="Consolas, Microsoft YaHei"
-                 IsReadOnly="True"
-                 IsReadOnlyCaretVisible="True"
-                 ScrollViewer.VerticalScrollBarVisibility="Auto"
-                 Text="{Binding SelectedSegments.Content, Mode=OneWay}"
-                 TextBlock.LineHeight="18" />
-    </Grid>
+            <Grid Grid.Column="1" Margin="10,0,0,0">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="1*" MinHeight="120" />
+                    <RowDefinition Height="4" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="5*" MinHeight="120" />
+                </Grid.RowDefinitions>
+
+                <TextBox Grid.Row="0"
+                         Padding="5"
+                         VerticalContentAlignment="Top"
+                         HorizontalScrollBarVisibility="Auto"
+                         IsReadOnly="True"
+                         IsReadOnlyCaretVisible="True"
+                         Text="{Binding HeaderText, Mode=OneWay}"
+                         VerticalScrollBarVisibility="Auto" />
+
+                <GridSplitter Grid.Row="1"
+                              Height="4"
+                              HorizontalAlignment="Stretch"
+                              Background="Transparent"
+                              ResizeBehavior="PreviousAndNext"
+                              ResizeDirection="Rows" />
+
+                <!--  分页栏  -->
+                <Grid Grid.Row="2" Margin="0,5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock VerticalAlignment="Center" Text="{app:Lang {x:Static app:LangKey.VectorRecordText}}" />
+                        <TextBlock Margin="10,0,0,0"
+                                   VerticalAlignment="Center"
+                                   Text="{app:Lang {x:Static app:LangKey.StartRowText}}" />
+                        <TextBox Width="60"
+                                 Margin="5,0,0,0"
+                                 HorizontalContentAlignment="Center"
+                                 VerticalContentAlignment="Center"
+                                 IsEnabled="{Binding HasVectors}"
+                                 Text="{Binding StartRow, Converter={StaticResource IntegerToIntegerConverter}, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Margin="10,0,0,0"
+                                   VerticalAlignment="Center"
+                                   FontSize="11"
+                                   Text="{Binding PageInfo}" />
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1"
+                                HorizontalAlignment="Right"
+                                Orientation="Horizontal"
+                                Visibility="{Binding HasVectors, Converter={StaticResource TrueToVisibilityConverter}}">
+                        <Button wpf:IconHelper.Geometry="{StaticResource Geometry.FirstPage}"
+                                wpf:IconHelper.Height="12"
+                                wpf:IconHelper.Width="12"
+                                Command="{Binding FirstPageCommand}"
+                                ToolTip="{app:Lang {x:Static app:LangKey.FirstPageText}}" />
+                        <Button Margin="5,0,0,0"
+                                wpf:IconHelper.Geometry="{StaticResource Geometry.PrePage}"
+                                wpf:IconHelper.Height="12"
+                                wpf:IconHelper.Width="12"
+                                Command="{Binding PreviousPageCommand}"
+                                ToolTip="{app:Lang {x:Static app:LangKey.PreviousPageText}}" />
+                        <TextBlock MinWidth="50"
+                                   Margin="10,0"
+                                   VerticalAlignment="Center"
+                                   TextAlignment="Center">
+                            <Run Text="{Binding CurrentPage, Mode=OneWay}" />
+                            <Run Text="/" />
+                            <Run Text="{Binding TotalPage, Mode=OneWay}" />
+                        </TextBlock>
+                        <Button wpf:IconHelper.Geometry="{StaticResource Geometry.NextPage}"
+                                wpf:IconHelper.Height="12"
+                                wpf:IconHelper.Width="12"
+                                Command="{Binding NextPageCommand}"
+                                ToolTip="{app:Lang {x:Static app:LangKey.NextPageText}}" />
+                        <Button Margin="5,0,0,0"
+                                wpf:IconHelper.Geometry="{StaticResource Geometry.LastPage}"
+                                wpf:IconHelper.Height="12"
+                                wpf:IconHelper.Width="12"
+                                Command="{Binding LastPageCommand}"
+                                ToolTip="{app:Lang {x:Static app:LangKey.LastPageText}}" />
+                    </StackPanel>
+                </Grid>
+
+                <ListBox x:Name="ContentBox"
+                         Grid.Row="3"
+                         Padding="0"
+                         BorderBrush="{x:Static SystemColors.ActiveBorderBrush}"
+                         FocusVisualStyle="{x:Null}"
+                         ItemsSource="{Binding Items}"
+                         ScrollViewer.CanContentScroll="True"
+                         ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                         ScrollViewer.VerticalScrollBarVisibility="Auto"
+                         VirtualizingPanel.IsVirtualizing="True"
+                         VirtualizingPanel.VirtualizationMode="Recycling">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,0,1">
+                                <TextBlock Margin="0,5" Text="{Binding .}" />
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+        </Grid>
+
+        <Border d:Visibility="Visible"
+                Background="Transparent"
+                Visibility="{Binding Busy, Converter={StaticResource TrueToVisibilityConverter}}">
+            <Grid>
+                <Border Width="70"
+                        Height="70"
+                        Background="{DynamicResource LoadingBackgroundBrush}"
+                        CornerRadius="5">
+                    <StackPanel VerticalAlignment="Center">
+                        <wpf:SimplePanel HorizontalAlignment="Center">
+                            <wpf:LoadingCircle Width="50"
+                                               Height="50"
+                                               HorizontalAlignment="Center"
+                                               VerticalAlignment="Center"
+                                               DotCount="6"
+                                               DotDelayTime="100"
+                                               DotDiameter="5"
+                                               DotInterval="20"
+                                               DotOffSet="60"
+                                               DotSpeed="4"
+                                               Foreground="White" />
+
+                            <TextBlock HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       Foreground="White"
+                                       Text="{Binding LoadingProgress, StringFormat={}{0:P0}}" />
+                        </wpf:SimplePanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+    </wpf:SimplePanel>
+
 </wpf:ChromeWindow>

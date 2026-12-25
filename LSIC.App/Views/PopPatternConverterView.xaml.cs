@@ -1,11 +1,12 @@
 ﻿using ATIS.Pattern;
-
 namespace LSIC.App.Views
 {
     public partial class PopPatternConverterView
     {
         public PopPatternConverterView()
         {
+            InitializeComponent();
+
             if (GlobalLanguageManager.CurrentLanguage == UiLanguage.English)
             {
                 PatternLanguage.Notify(PatternLanguage.English);
@@ -15,7 +16,8 @@ namespace LSIC.App.Views
                 PatternLanguage.Notify(PatternLanguage.Chinese);
             }
 
-            InitializeComponent();
+            Version version = typeof(PatternConfig).Assembly.GetName().Version;
+            Title = $"{LangProvider.Instance.PatternFormatConvertText}({version})";
 
             try
             {

@@ -45,12 +45,12 @@
                 Content="{app:Lang {x:Static app:LangKey.RefreshText}}" />
     </StackPanel>
     <Button HorizontalAlignment="Right"
-            Visibility="Collapsed"
             wpf:IconHelper.Geometry="{StaticResource Geometry.BatchExport}"
             wpf:IconHelper.Height="12"
             wpf:IconHelper.Width="12"
             Command="{Binding BatchExportCommand}"
-            Content="{app:Lang {x:Static app:LangKey.BatchExportText}}" />
+            Content="{app:Lang {x:Static app:LangKey.BatchExportText}}"
+            Visibility="Collapsed" />
 
     <StackPanel Grid.Row="2"
                 HorizontalAlignment="Left"
@@ -146,6 +146,7 @@
 
     <Border Grid.RowSpan="5"
             Background="Transparent"
+            d:Visibility="Collapsed"
             Visibility="{Binding Busy, Converter={StaticResource TrueToVisibilityConverter}}">
         <Grid>
             <Border Width="110"

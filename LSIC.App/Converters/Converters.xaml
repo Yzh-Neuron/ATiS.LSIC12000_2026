@@ -4,6 +4,8 @@
                     xmlns:cvt="clr-namespace:LSIC.App.Converters"
                     xmlns:models="clr-namespace:LSIC.App.Models">
 
+    <cvt:LanguageProviderGetStringConveter x:Key="LanguageProviderGetStringConveter"/>
+    
     <cvt:EnumToTextPairsConverter x:Key="EnumToTextPairsConverter" />
     <cvt:EnumToTextConverter x:Key="EnumToTextConverter" />
     <cvt:EnumToHexConverter x:Key="EnumToHexConverter"/>

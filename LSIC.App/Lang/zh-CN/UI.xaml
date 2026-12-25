@@ -67,6 +67,10 @@
     <sys:String x:Key="PatternFormatConvertText">向量格式转换</sys:String>
     <sys:String x:Key="AbmFileViewerText">Abm 文件查看器</sys:String>
     <sys:String x:Key="AbmFileText">Abm 文件</sys:String>
+    <sys:String x:Key="VectorRecordText">向量记录</sys:String>
+    <sys:String x:Key="StartRowText">起始行:</sys:String>
+    <sys:String x:Key="VectorRecordRangeText">第 {0} ~ {1} 条 / 共 {2} 条</sys:String>
+    <sys:String x:Key="NoVectorRecordText">无向量记录</sys:String>
     <sys:String x:Key="DigitalBoardText">数字板</sys:String>
     <sys:String x:Key="ChartViewText">曲线查看</sys:String>
     <sys:String x:Key="TriggerSetText">触发设置</sys:String>

@@ -27,11 +27,21 @@ namespace LSIC.App.Views
 
                         DataList.Columns.Clear();
 
+                        var textStyle = new Style { TargetType = typeof(TextBlock) };
+                        textStyle.Setters.Add(new Setter(TextBlock.TextWrappingProperty, TextWrapping.NoWrap));
+                        textStyle.Setters.Add(new Setter(TextBlock.TextTrimmingProperty, TextTrimming.CharacterEllipsis));
+                        textStyle.Setters.Add(new Setter(TextBlock.TextAlignmentProperty, TextAlignment.Left));
+                        textStyle.Setters.Add(new Setter(TextBlock.VerticalAlignmentProperty, VerticalAlignment.Center));
+                        textStyle.Setters.Add(new Setter(TextBlock.HorizontalAlignmentProperty, HorizontalAlignment.Left));
+
                         // 时间列
                         DataGridTextColumn timeColumn = new DataGridTextColumn
                         {
                             Header = LangProvider.Instance.TimeText,
-                            Binding = new Binding("Time") { StringFormat = "yyyy-MM-dd HH:mm:ss" }
+                            Binding = new Binding("Time") { StringFormat = "yyyy-MM-dd HH:mm:ss" },
+                            CanUserSort = false,
+                            Width = DataGridLength.Auto, //内容表头谁宽取谁
+                            ElementStyle = textStyle
                         };
                         DataList.Columns.Add(timeColumn);
 
@@ -39,19 +49,16 @@ namespace LSIC.App.Views
                         for (int i = 0; i < rule.Columns.Length; i++)
                         {
                             LogColumn column = rule.Columns[i];
-                            DataGridTemplateColumn templateColumn = new DataGridTemplateColumn
+
+                            DataGridTextColumn templateColumn = new DataGridTextColumn
                             {
                                 Header = LangProvider.Instance.GetString(column.Header),
-                                MaxWidth = 500
+                                MaxWidth = 200,
+                                Binding = new Binding($"Columns[{i}]"),
+                                CanUserSort = false,
+                                Width = DataGridLength.Auto, //内容表头谁宽取谁
+                                ElementStyle = textStyle
                             };
-
-                            FrameworkElementFactory factory = new FrameworkElementFactory(typeof(TextBlock));
-                            factory.SetBinding(TextBlock.TextProperty, new Binding($"Columns[{i}]"));
-                            factory.SetValue(TextBlock.HorizontalAlignmentProperty, HorizontalAlignment.Left);
-                            factory.SetValue(TextBlock.VerticalAlignmentProperty, VerticalAlignment.Center);
-                            factory.SetValue(TextBlock.MarginProperty, new Thickness(10d, 0d, 10d, 0d));
-                            templateColumn.CellTemplate = new DataTemplate { VisualTree = factory };
-
                             DataList.Columns.Add(templateColumn);
                         }
                         break;

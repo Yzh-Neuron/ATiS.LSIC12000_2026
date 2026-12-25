@@ -80,22 +80,9 @@ namespace LSIC.App.ViewModels
                 return;
             }
 
-            try
+            if (!Zone.ReloadBurnInfo(SelectedIc.Name, Lot, Operator, out string error))
             {
-                Ic ic = IcConfigManager.GetIc(SelectedIc.Name);
-                errors = ic.GetAllExistingErrorsRecursive();
-                if (errors.Count > 0)
-                {
-                    MessageBus.Default.Send(MsgArgs.From(WinMainMessage.Growl, [errors.ToMessageString(), MessageType.Error]));
-                    return;
-                }
-
-                var burnInfo = SystemDatabase.Instance.CreateBurnInfo(Zone.Id, ic, Lot, Operator);
-                Zone.ReloadBurnInfo(burnInfo);
-            }
-            catch (Exception e)
-            {
-                MessageBus.Default.Send(MsgArgs.From(WinMainMessage.Growl, [e.Message, MessageType.Error]));
+                MessageBus.Default.Send(MsgArgs.From(WinMainMessage.Growl, [error, MessageType.Error]));
             }
         }
 

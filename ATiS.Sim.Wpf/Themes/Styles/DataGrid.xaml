@@ -279,7 +279,7 @@
                                                   SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
                                 <ToggleButton x:Name="ToggleButtonSortDirection"
                                               Grid.Column="1"
-                                              Width="20"
+                                              Width="10"
                                               Height="{x:Static sys:Double.NaN}"
                                               Padding="5,0"
                                               VerticalAlignment="Center"

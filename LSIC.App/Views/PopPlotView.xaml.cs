@@ -47,7 +47,7 @@ namespace LSIC.App.Views
             {
                 LineSeries series = new LineSeries
                 {
-                    Title = pair.Key.Header,
+                    Title = LangProvider.Instance.GetString(pair.Key.Header),
                     ItemsSource = pair.Value,
                     StrokeThickness = 1.5
                 };

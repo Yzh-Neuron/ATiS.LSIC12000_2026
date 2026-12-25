@@ -8,8 +8,6 @@
 
         public Formats Formats { get; private set; }
 
-        public double Scale { get; private set; }
-
         public bool Plotable { get; private set; }
     }
 }

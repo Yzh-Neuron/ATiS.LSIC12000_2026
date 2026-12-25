@@ -301,16 +301,7 @@ namespace LSIC.App.ViewModels
 
                                 if (j < arr.Length && int.TryParse(arr[j], out int value))
                                 {
-                                    double val = col.Scale == 0 ? value : value * 1d / col.Scale;
-
-                                    if (col.Formats is null)
-                                    {
-                                        columns[j] = val.ToString(CultureInfo.InvariantCulture);
-                                    }
-                                    else
-                                    {
-                                        columns[j] = col.Formats.Format(val);
-                                    }
+                                    columns[j] = col.Formats is null ? value.ToString(CultureInfo.InvariantCulture) : col.Formats.Format(value);
                                 }
                                 else
                                 {
@@ -375,7 +366,7 @@ namespace LSIC.App.ViewModels
 
                             if (arr.Length > index && int.TryParse(arr[index], out int value))
                             {
-                                double val = column.Scale == 0 ? value : value * 1d / column.Scale;
+                                double val = column.Formats is null ? value : value / column.Formats.BaseScale;
 
                                 min = Math.Min(min, val);
                                 max = Math.Max(max, val);
@@ -438,16 +429,7 @@ namespace LSIC.App.ViewModels
 
                     if (j < arr.Length && int.TryParse(arr[j], out int value))
                     {
-                        double val = col.Scale == 0 ? value : value * 1d / col.Scale;
-
-                        if (col.Formats is null)
-                        {
-                            columns[j] = val.ToString(CultureInfo.InvariantCulture);
-                        }
-                        else
-                        {
-                            columns[j] = col.Formats.Format(val);
-                        }
+                        columns[j] = col.Formats is null ? value.ToString(CultureInfo.InvariantCulture) : col.Formats.Format(value);
                     }
                     else
                     {

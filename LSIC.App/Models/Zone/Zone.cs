@@ -1,4 +1,8 @@
-﻿namespace LSIC.App.Models
+﻿using ATIS.Pattern.Data.Stil;
+using NetTaste;
+using OxyPlot.Wpf;
+
+namespace LSIC.App.Models
 {
     public class Zone : TcpHangKeClient<ZoneFunctionCode>
     {
@@ -690,6 +694,11 @@
             {
                 throw new InvalidOperationException(LangProvider.Instance.ZoneNotInBurnMessage);
             }
+            else
+            {
+                //更新器件信息后，在老化信息界面重新下发参数
+                RefreshBurnInfo();
+            }
 
             info.SendIc();
             LoadMode mode = info.LoadMode;
@@ -1213,10 +1222,43 @@
             Array.Copy(kdRaw.ToBytes(Endianness.Big), 0, data, 9, 4);
             await SendAsync(ZoneFunctionCode.ThermostatPID, data).ConfigureAwait(false);
         }
-        public void ReloadBurnInfo(BurnInfo burnInfo)
+        public void RefreshBurnInfo()
         {
-            BurnInfo?.Dispose();
-            BurnInfo = burnInfo;
+            ArgumentNullException.ThrowIfNull(BurnInfo);
+
+            var icName = BurnInfo?.Ic?.Name;
+            var lot = BurnInfo?.Lot ?? string.Empty;
+            var oper = BurnInfo?.Operator ?? string.Empty;
+            if (!ReloadBurnInfo(icName, lot, oper, out string error))
+            {
+                throw new Exception(error);
+            }
+
+        }
+        public bool ReloadBurnInfo(string icName, string lot, string oper, out string error)
+        {
+            error = string.Empty;
+            try
+            {
+                //根据名称加载IC器件
+                Ic ic = IcConfigManager.GetIc(icName);
+                var errors = ic.GetAllExistingErrorsRecursive();
+                if (errors.Count > 0)
+                {
+                    error = errors.ToMessageString();
+                    return false;
+                }
+                var burnInfo = SystemDatabase.Instance.CreateBurnInfo(Id, ic, lot, oper);
+                BurnInfo?.Dispose();
+                BurnInfo = burnInfo;
+                return true;
+            }
+            catch (Exception e)
+            {
+                error = e.Message;
+                return false;
+            }
+
         }
         public void ResetStateToIdle()
         {

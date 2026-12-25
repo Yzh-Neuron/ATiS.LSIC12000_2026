@@ -7,6 +7,8 @@ namespace LSIC.App.Views
         public PopAbmViewerViewModel ViewModel { get; }
         public PopAbmViewerView(string title, string file)
         {
+            InitializeComponent();
+
             if (GlobalLanguageManager.CurrentLanguage == UiLanguage.English)
             {
                 PatternLanguage.Notify(PatternLanguage.English);
@@ -16,30 +18,26 @@ namespace LSIC.App.Views
                 PatternLanguage.Notify(PatternLanguage.Chinese);
             }
 
-            InitializeComponent();
             Title = title;
             ViewModel = new PopAbmViewerViewModel();
             DataContext = ViewModel;
-
+            _ = InitializeAsync(file);
+        }
+        private async Task InitializeAsync(string file)
+        {
             try
             {
-                AbmReader abmReader = new AbmReader(file);
-                List<Segment> segments = new List<Segment>(abmReader.Boards.Count + 1);
-
-                var head = new Segment(abmReader.ToString(), LangProvider.Instance.AbmFileText);
-                segments.Add(head);
-
-                foreach (var abmBoard in abmReader.Boards)
-                {
-                    segments.Add(new Segment(abmBoard.ToString(), LangProvider.Instance.DigitalBoardText + $" {abmBoard.Index}"));
-                }
-                ViewModel.Segments = segments;
-                ViewModel.SelectedSegments = head;
+                await ViewModel.RunAsync(file);
             }
             catch (Exception ex)
             {
                 Growl.Show(new GrowlInfo { Message = ex.Message, Type = MessageType.Error });
             }
+        }
+        protected override void OnClosing(CancelEventArgs e)
+        {
+            ViewModel?.Close();
+            base.OnClosing(e);
         }
     }
 }

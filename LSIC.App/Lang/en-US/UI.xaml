@@ -67,6 +67,10 @@
     <sys:String x:Key="PatternFormatConvertText">Pattern Converter</sys:String>
     <sys:String x:Key="AbmFileViewerText">Abm File Viewer</sys:String>
     <sys:String x:Key="AbmFileText">Abm File</sys:String>
+    <sys:String x:Key="VectorRecordText">Vector Records</sys:String>
+    <sys:String x:Key="StartRowText">Start Row:</sys:String>
+    <sys:String x:Key="VectorRecordRangeText">Rows {0} ~ {1} / {2} total</sys:String>
+    <sys:String x:Key="NoVectorRecordText">No vector records</sys:String>
     <sys:String x:Key="DigitalBoardText">Digital Board</sys:String>
     <sys:String x:Key="ChartViewText">Chart View</sys:String>
     <sys:String x:Key="TriggerSetText">Trigger Set</sys:String>
