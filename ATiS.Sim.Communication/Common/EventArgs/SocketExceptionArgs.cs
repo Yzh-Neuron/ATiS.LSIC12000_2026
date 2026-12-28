@@ -7,7 +7,7 @@ namespace ATiS.Sim.Communication
     {
         public Exception Exception { get; }
 
-        public SocketExceptionArgs(IPEndPoint local, IPEndPoint remote, Exception exception) : base(local, remote)
+        public SocketExceptionArgs(EndPoint local, EndPoint remote, Exception exception) : base(local, remote)
         {
             Exception = exception;
         }

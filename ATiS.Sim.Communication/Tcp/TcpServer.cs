@@ -145,7 +145,7 @@ namespace ATiS.Sim.Communication
                     ClientWrapper client = new ClientWrapper(accept, receiveTask, connectLife);
 
                     _clients[(IPEndPoint)accept.RemoteEndPoint] = client;
-                    OnStateChanged(LocalEndPoint, accept.RemoteEndPoint as IPEndPoint, true);
+                    OnStateChanged(LocalEndPoint, accept.RemoteEndPoint, true);
                 }
                 catch (OperationCanceledException)
                 {
@@ -240,7 +240,7 @@ namespace ATiS.Sim.Communication
 
                     byte[] data = new byte[count];
                     Buffer.BlockCopy(buffer, 0, data, 0, count);
-                    OnReceivedData(LocalEndPoint, remote as IPEndPoint, data);
+                    OnReceivedData(LocalEndPoint, remote, data);
                 }
             }
             catch (OperationCanceledException)

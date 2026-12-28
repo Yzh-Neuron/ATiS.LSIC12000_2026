@@ -4,7 +4,7 @@ namespace ATiS.Sim.Communication
 {
     public class DualUdpDataReceivedArgs : SocketDataReceivedArgs
     {
-        public DualUdpDataReceivedArgs(IPEndPoint local, IPEndPoint remote, byte code, byte[] data) : base(local, remote, data)
+        public DualUdpDataReceivedArgs(EndPoint local, EndPoint remote, byte code, byte[] data) : base(local, remote, data)
         {
             Code = code;
         }

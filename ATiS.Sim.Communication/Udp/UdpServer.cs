@@ -43,13 +43,13 @@ namespace ATiS.Sim.Communication
             remove => _thrownExceptionEvent.Remove(value);
         }
 
-        protected virtual void OnReceivedData(IPEndPoint local, IPEndPoint remote, byte[] data)
+        protected virtual void OnReceivedData(EndPoint local, EndPoint remote, byte[] data)
         {
             SocketDataReceivedArgs args = new SocketDataReceivedArgs(local, remote, data);
             _receivedDataEvent.InvokeFireAndForget(this, args);
         }
 
-        protected virtual void OnException(IPEndPoint local, IPEndPoint remote, Exception exception)
+        protected virtual void OnException(EndPoint local, EndPoint remote, Exception exception)
         {
             SocketExceptionArgs args = new SocketExceptionArgs(local, remote, exception);
             _thrownExceptionEvent.InvokeFireAndForget(this, args);
@@ -88,7 +88,7 @@ namespace ATiS.Sim.Communication
             }
             catch (Exception ex)
             {
-                OnException(_socket.LocalEndPoint as IPEndPoint, remote, ex);
+                OnException(LocalEndPoint, remote, ex);
             }
             finally
             {
@@ -131,7 +131,7 @@ namespace ATiS.Sim.Communication
             }
             catch (Exception ex)
             {
-                OnException(_socket.LocalEndPoint as IPEndPoint, remote, ex);
+                OnException(LocalEndPoint, remote, ex);
                 return 0;
             }
             finally
@@ -158,7 +158,7 @@ namespace ATiS.Sim.Communication
                     }
                     byte[] data = new byte[result.ReceivedBytes];
                     Buffer.BlockCopy(_receiveBuffer, 0, data, 0, result.ReceivedBytes);
-                    OnReceivedData(_socket.LocalEndPoint as IPEndPoint, result.RemoteEndPoint as IPEndPoint, data);
+                    OnReceivedData(LocalEndPoint, result.RemoteEndPoint, data);
                 }
                 catch (OperationCanceledException)
                 {
@@ -167,7 +167,7 @@ namespace ATiS.Sim.Communication
                 catch (Exception ex)
                 {
                     // 将异常上报，避免任务以 Faulted 结束未被观察
-                    OnException(_socket.LocalEndPoint as IPEndPoint, result.RemoteEndPoint as IPEndPoint, ex);
+                    OnException(LocalEndPoint, result.RemoteEndPoint, ex);
                 }
             }
         }

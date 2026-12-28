@@ -47,7 +47,7 @@ namespace ATiS.Sim.Communication
                 if (_connected != value)
                 {
                     _connected = value;
-                    OnStateChanged(Sender.LocalEndPoint as IPEndPoint, RemoteAddress, _connected);
+                    OnStateChanged(GetLocalEndPoint(), RemoteAddress, _connected);
                 }
             }
         }
@@ -64,6 +64,22 @@ namespace ATiS.Sim.Communication
                 {
                     _sn = value > 0xFFFFFF ? 0 : value;
                 }
+            }
+        }
+
+        private EndPoint GetLocalEndPoint()
+        {
+            try
+            {
+                return Sender.LocalEndPoint;
+            }
+            catch (ObjectDisposedException)
+            {
+                return null;
+            }
+            catch (SocketException)
+            {
+                return null;
             }
         }
 
@@ -158,7 +174,7 @@ namespace ATiS.Sim.Communication
                 {
                     if (!_isReportedDisconnect)
                     {
-                        OnException(Sender.LocalEndPoint as IPEndPoint, RemoteAddress, e);
+                        OnException(GetLocalEndPoint(), RemoteAddress, e);
                         _isReportedDisconnect = true;
                     }
                 }
@@ -275,7 +291,7 @@ namespace ATiS.Sim.Communication
 
                     if (offset + payloadLength >= total)
                     {
-                        OnReceivedPacket(Sender.LocalEndPoint as IPEndPoint, remoteIpep, code, received);
+                        OnReceivedPacket(GetLocalEndPoint(), remoteIpep, code, received);
                         received = null;
                     }
                     else if (DateTime.UtcNow - lastFragmentUtc > TimeSpan.FromMilliseconds(3000))
@@ -291,7 +307,7 @@ namespace ATiS.Sim.Communication
             catch (Exception e)
             {
                 connectLife.Cancel();
-                OnException(Sender.LocalEndPoint as IPEndPoint, RemoteAddress, e);
+                OnException(GetLocalEndPoint(), RemoteAddress, e);
             }
             finally
             {
@@ -311,7 +327,7 @@ namespace ATiS.Sim.Communication
             }
             catch (Exception e)
             {
-                OnException(Sender.LocalEndPoint as IPEndPoint, RemoteAddress, e);
+                OnException(GetLocalEndPoint(), RemoteAddress, e);
             }
             return false;
         }

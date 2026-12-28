@@ -5,11 +5,11 @@ namespace ATiS.Sim.Communication
 {
     public class SocketArgs : EventArgs
     {
-        public IPEndPoint LocalEndPoint { get; }
+        public EndPoint LocalEndPoint { get; }
 
-        public IPEndPoint RemoteEndPoint { get; }
+        public EndPoint RemoteEndPoint { get; }
 
-        public SocketArgs(IPEndPoint local, IPEndPoint remote)
+        public SocketArgs(EndPoint local, EndPoint remote)
         {
             LocalEndPoint = local;
             RemoteEndPoint = remote;

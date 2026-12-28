@@ -38,7 +38,7 @@ namespace ATiS.Sim.Communication
 
         public short[] HoldingRegisters { get; set; }
 
-        protected override void OnStateChanged(IPEndPoint local, IPEndPoint remote, bool connected)
+        protected override void OnStateChanged(EndPoint local, EndPoint remote, bool connected)
         {
             base.OnStateChanged(local, remote, connected);
             string key = $"{remote}";
@@ -55,7 +55,7 @@ namespace ATiS.Sim.Communication
             }
         }
 
-        protected override async void OnReceivedData(IPEndPoint local, IPEndPoint remote, byte[] data)
+        protected override async void OnReceivedData(EndPoint local, EndPoint remote, byte[] data)
         {
             try
             {
@@ -160,7 +160,10 @@ namespace ATiS.Sim.Communication
                             }
                         }
 
-                        await SendToAsync(remote, resp);
+                        if (remote is IPEndPoint remoteIp)
+                        {
+                            await SendToAsync(remoteIp, resp);
+                        }
                     }
                 }
                 finally

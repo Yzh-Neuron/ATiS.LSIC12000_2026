@@ -4,7 +4,7 @@ namespace ATiS.Sim.Communication
 {
     public class SocketStateChangedArgs : SocketArgs
     {
-        public SocketStateChangedArgs(IPEndPoint local, IPEndPoint remote, bool connected) : base(local, remote)
+        public SocketStateChangedArgs(EndPoint local, EndPoint remote, bool connected) : base(local, remote)
         {
             Connected = connected;
         }

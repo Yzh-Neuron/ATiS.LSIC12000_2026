@@ -50,13 +50,29 @@ namespace ATiS.Sim.Communication
             remove => _thrownExceptionEvent.Remove(value);
         }
 
-        protected virtual void OnReceivedData(IPEndPoint local, IPEndPoint remote, byte[] data)
+        protected virtual void OnReceivedData(EndPoint local, EndPoint remote, byte[] data)
         {
             SocketDataReceivedArgs args = new SocketDataReceivedArgs(local, remote, data);
             _receivedDataEvent.InvokeFireAndForget(this, args);
         }
 
-        protected virtual void OnException(IPEndPoint local, IPEndPoint remote, Exception exception)
+        protected EndPoint GetLocalEndPoint()
+        {
+            try
+            {
+                return _socket.LocalEndPoint;
+            }
+            catch (ObjectDisposedException)
+            {
+                return null;
+            }
+            catch (SocketException)
+            {
+                return null;
+            }
+        }
+
+        protected virtual void OnException(EndPoint local, EndPoint remote, Exception exception)
         {
             SocketExceptionArgs args = new SocketExceptionArgs(local, remote, exception);
             _thrownExceptionEvent.InvokeFireAndForget(this, args);
@@ -74,7 +90,7 @@ namespace ATiS.Sim.Communication
             }
             catch (Exception ex)
             {
-                OnException(_socket.LocalEndPoint as IPEndPoint, RemoteEndPoint, ex);
+                OnException(GetLocalEndPoint(), RemoteEndPoint, ex);
             }
         }
 
@@ -123,7 +139,7 @@ namespace ATiS.Sim.Communication
             catch (Exception ex)
             {
                 // 将异常上报，避免任务以 Faulted 结束未被观察
-                OnException(_socket.LocalEndPoint as IPEndPoint, RemoteEndPoint, ex);
+                OnException(GetLocalEndPoint(), RemoteEndPoint, ex);
             }
             finally
             {
@@ -162,7 +178,7 @@ namespace ATiS.Sim.Communication
             catch (Exception ex)
             {
                 // 将异常上报，避免任务以 Faulted 结束未被观察
-                OnException(_socket.LocalEndPoint as IPEndPoint, RemoteEndPoint, ex);
+                OnException(GetLocalEndPoint(), RemoteEndPoint, ex);
                 return 0;
             }
             finally
@@ -203,7 +219,7 @@ namespace ATiS.Sim.Communication
             }
             catch (Exception e)
             {
-                OnException(_socket.LocalEndPoint as IPEndPoint, RemoteEndPoint, e);
+                OnException(GetLocalEndPoint(), RemoteEndPoint, e);
                 return null;
             }
             finally
@@ -247,7 +263,7 @@ namespace ATiS.Sim.Communication
             }
             catch (Exception e)
             {
-                OnException(_socket.LocalEndPoint as IPEndPoint, RemoteEndPoint, e);
+                OnException(GetLocalEndPoint(), RemoteEndPoint, e);
                 return null;
             }
             finally
@@ -308,7 +324,7 @@ namespace ATiS.Sim.Communication
             }
             catch (Exception e)
             {
-                OnException(_socket.LocalEndPoint as IPEndPoint, RemoteEndPoint, e);
+                OnException(GetLocalEndPoint(), RemoteEndPoint, e);
                 return null;
             }
             finally
@@ -342,7 +358,7 @@ namespace ATiS.Sim.Communication
             }
             catch (Exception e)
             {
-                OnException(_socket.LocalEndPoint as IPEndPoint, RemoteEndPoint, e);
+                OnException(GetLocalEndPoint(), RemoteEndPoint, e);
             }
             finally
             {
@@ -366,7 +382,7 @@ namespace ATiS.Sim.Communication
                     }
                     byte[] data = new byte[count];
                     Buffer.BlockCopy(_receiveBuffer, 0, data, 0, count);
-                    OnReceivedData(_socket.LocalEndPoint as IPEndPoint, RemoteEndPoint, data);
+                    OnReceivedData(GetLocalEndPoint(), RemoteEndPoint, data);
                 }
                 catch (OperationCanceledException)
                 {
@@ -374,7 +390,7 @@ namespace ATiS.Sim.Communication
                 }
                 catch (Exception ex)
                 {
-                    OnException(_socket.LocalEndPoint as IPEndPoint, RemoteEndPoint, ex);
+                    OnException(GetLocalEndPoint(), RemoteEndPoint, ex);
                 }
             }
         }

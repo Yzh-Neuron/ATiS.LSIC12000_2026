@@ -58,19 +58,19 @@ namespace ATiS.Sim.Communication
             remove => _thrownExceptionEvent.Remove(value);
         }
 
-        protected virtual void OnStateChanged(IPEndPoint local, IPEndPoint remote, bool connected)
+        protected virtual void OnStateChanged(EndPoint local, EndPoint remote, bool connected)
         {
             SocketStateChangedArgs args = new SocketStateChangedArgs(local, remote, connected);
             _stateChangedEvent.InvokeFireAndForget(this, args);
         }
 
-        protected virtual void OnReceivedPacket(IPEndPoint local, IPEndPoint remote, byte code, byte[] data)
+        protected virtual void OnReceivedPacket(EndPoint local, EndPoint remote, byte code, byte[] data)
         {
             DualUdpDataReceivedArgs args = new DualUdpDataReceivedArgs(local, remote, code, data);
             _receivedDataEvent.InvokeFireAndForget(this, args);
         }
 
-        protected virtual void OnException(IPEndPoint local, IPEndPoint remote, Exception exception)
+        protected virtual void OnException(EndPoint local, EndPoint remote, Exception exception)
         {
             SocketExceptionArgs args = new SocketExceptionArgs(local, remote, exception);
             _thrownExceptionEvent.InvokeFireAndForget(this, args);

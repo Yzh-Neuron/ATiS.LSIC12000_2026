@@ -81,7 +81,7 @@ namespace ATiS.Sim.Communication
         /// <summary>
         /// 状态变更触发（即发即忘，不阻塞IO循环）
         /// </summary>
-        protected virtual void OnStateChanged(IPEndPoint local, IPEndPoint remote, bool connected)
+        protected virtual void OnStateChanged(EndPoint local, EndPoint remote, bool connected)
         {
             var args = new SocketStateChangedArgs(local, remote, connected);
             _stateChangedEvent.InvokeFireAndForget(this, args);
@@ -90,7 +90,7 @@ namespace ATiS.Sim.Communication
         /// <summary>
         /// 收到数据触发（即发即忘，不阻塞IO循环）
         /// </summary>
-        protected virtual void OnReceivedData(IPEndPoint local, IPEndPoint remote, byte[] data)
+        protected virtual void OnReceivedData(EndPoint local, EndPoint remote, byte[] data)
         {
             var args = new SocketDataReceivedArgs(local, remote, data);
             _receivedDataEvent.InvokeFireAndForget(this, args);
@@ -99,7 +99,7 @@ namespace ATiS.Sim.Communication
         /// <summary>
         /// 异常触发（即发即忘，不阻塞IO循环）
         /// </summary>
-        protected virtual void OnException(IPEndPoint local, IPEndPoint remote, Exception exception)
+        protected virtual void OnException(EndPoint local, EndPoint remote, Exception exception)
         {
             var args = new SocketExceptionArgs(local, remote, exception);
             _thrownExceptionEvent.InvokeFireAndForget(this, args);
@@ -121,6 +121,25 @@ namespace ATiS.Sim.Communication
             finally
             {
                 _socketLock.ExitWriteLock();
+            }
+        }
+
+        /// <summary>
+        /// 获取本地节点
+        /// </summary>
+        protected EndPoint GetLocalEndPoint()
+        {
+            try
+            {
+                return Socket.LocalEndPoint;
+            }
+            catch (ObjectDisposedException)
+            {
+                return null;
+            }
+            catch (SocketException)
+            {
+                return null;
             }
         }
 

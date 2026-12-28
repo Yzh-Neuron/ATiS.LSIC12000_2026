@@ -7,7 +7,7 @@ namespace ATiS.Sim.Communication
     {
         public byte[] Data { get; }
 
-        public SocketDataReceivedArgs(IPEndPoint local, IPEndPoint remote, byte[] data) : base(local, remote)
+        public SocketDataReceivedArgs(EndPoint local, EndPoint remote, byte[] data) : base(local, remote)
         {
             Data = data;
         }

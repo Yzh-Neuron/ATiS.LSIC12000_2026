@@ -47,7 +47,7 @@ namespace ATiS.Sim.Communication
                 if (_connected != value)
                 {
                     _connected = value;
-                    OnStateChanged(Socket.LocalEndPoint as IPEndPoint, RemoteAddress, value);
+                    OnStateChanged(GetLocalEndPoint(), RemoteAddress, value);
                 }
             }
         }
@@ -103,7 +103,7 @@ namespace ATiS.Sim.Communication
                 {
                     if (!_isReportedDisconnect)
                     {
-                        OnException(Socket.LocalEndPoint as IPEndPoint, RemoteAddress, e);
+                        OnException(GetLocalEndPoint(), RemoteAddress, e);
                         _isReportedDisconnect = true;
                     }
                 }
@@ -386,7 +386,7 @@ namespace ATiS.Sim.Communication
             {
                 connectLife.Cancel();
                 Connected = false;
-                OnException(Socket.LocalEndPoint as IPEndPoint, RemoteAddress, e);
+                OnException(GetLocalEndPoint(), RemoteAddress, e);
                 return null;
             }
             finally
@@ -513,7 +513,7 @@ namespace ATiS.Sim.Communication
             {
                 connectLife.Cancel();
                 Connected = false;
-                OnException(Socket.LocalEndPoint as IPEndPoint, RemoteAddress, e);
+                OnException(GetLocalEndPoint(), RemoteAddress, e);
                 return false;
             }
             finally
@@ -653,7 +653,7 @@ namespace ATiS.Sim.Communication
             {
                 connectLife.Cancel();
                 Connected = false;
-                OnException(Socket.LocalEndPoint as IPEndPoint, RemoteAddress, e);
+                OnException(GetLocalEndPoint(), RemoteAddress, e);
                 return false;
             }
             finally
@@ -778,7 +778,7 @@ namespace ATiS.Sim.Communication
             {
                 connectLife.Cancel();
                 Connected = false;
-                OnException(Socket.LocalEndPoint as IPEndPoint, RemoteAddress, e);
+                OnException(GetLocalEndPoint(), RemoteAddress, e);
                 return false;
             }
             finally
@@ -907,7 +907,7 @@ namespace ATiS.Sim.Communication
             {
                 connectLife.Cancel();
                 Connected = false;
-                OnException(Socket.LocalEndPoint as IPEndPoint, RemoteAddress, e);
+                OnException(GetLocalEndPoint(), RemoteAddress, e);
                 return false;
             }
             finally
